@@ -58,6 +58,8 @@ test('the API sends only purpose and tone, then composes a draft and logs one ti
   assert.equal(provider.headers['Api-Revision'], '2026-05-20');
   const payload = JSON.parse(provider.body);
   assert.equal(payload.store, false);
+  assert.match(payload.system_instruction, /Every claim about an action must be supported/);
+  assert.ok(!payload.system_instruction.includes(valid.purpose));
   assert.deepEqual(JSON.parse(payload.input), { purpose: valid.purpose, tone: 'friendly' });
   assert.equal(payload.response_format.mime_type, 'application/json');
   assert.ok(!provider.body.includes(valid.recipient_name));

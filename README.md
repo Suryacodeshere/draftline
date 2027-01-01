@@ -1,5 +1,9 @@
 # Draftline
 
+[Try the live composer](https://draftline-lake.vercel.app/) · [Open Swagger UI](https://draftline-lake.vercel.app/api-docs) · [OpenAPI schema](https://draftline-lake.vercel.app/openapi.json)
+
+To try it without setup, enter a name, choose **Delivery delay** and a tone, then click **Generate email**. Use fictional details. The live demo sends the purpose and tone to Gemini.
+
 Draftline turns a purpose, recipient name and tone into a plain-text email draft. It runs as one Node.js service with an Express API, a browser composer and an interactive Swagger reference. The user reviews, edits and copies the result. There is no sending or draft storage.
 
 ## Run locally

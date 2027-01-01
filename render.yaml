@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: draftline
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev --ignore-scripts && npm run build
+    startCommand: node dist/server.js
+    healthCheckPath: /config.json
+    envVars:
+      - key: NODE_VERSION
+        value: ">=22.9.0 <23"
+      - key: APP_HOST
+        value: "0.0.0.0"
+      - key: GEMINI_API_KEY
+        sync: false

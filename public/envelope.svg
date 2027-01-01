@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" fill="none">
+  <defs>
+    <linearGradient id="back" x2=".7" y2="1"><stop stop-color="#389986"/><stop offset="1" stop-color="#005f58"/></linearGradient>
+    <linearGradient id="front" x2=".45" y2="1"><stop stop-color="#63bfa9"/><stop offset="1" stop-color="#198273"/></linearGradient>
+    <linearGradient id="edge" x2=".75" y2="1"><stop stop-color="#aae4d0"/><stop offset="1" stop-color="#57b49d"/></linearGradient>
+    <linearGradient id="letter" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7f5ee"/></linearGradient>
+    <path id="twinkle" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12"/>
+  </defs>
+  <ellipse cx="147" cy="109" rx="99" ry="88" fill="#e6f4ed"/>
+  <path d="M23 150c-14-30 38-18 39-44S28 92 40 113c14 23 68-42 121-48s71 60 109 18c8-9 7-24-3-26s-8 18 20 12" stroke="#58a693" stroke-width="1.6" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <ellipse cx="156" cy="189" rx="76" ry="6" fill="#186557" opacity=".10"/>
+  <g transform="rotate(-8 151 106)">
+    <path d="M76 90 142 31q9-8 18 0l66 59v79q0 9-9 9H85q-9 0-9-9Z" fill="url(#back)"/>
+    <path d="m76 91 70-38q7-4 13 0l67 38-77 68Z" fill="#03594f"/>
+    <g transform="rotate(13 150 86)">
+      <rect x="94" y="48" width="116" height="114" rx="8" fill="#397a6c" opacity=".24"/>
+      <rect x="94" y="45" width="116" height="114" rx="7" fill="url(#letter)" stroke="#b6d6ca"/>
+      <path d="M112 67h35" stroke="#157968" stroke-width="6" stroke-linecap="round"/>
+      <path d="M112 84h78m-78 12h70m-70 12h53" stroke="#b0cfc4" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="189" cy="66" r="10" fill="#ffdb96"/>
+      <path d="m185 66 3 3 5-6" stroke="#905d13" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <path d="m76 90 77 50 73-50v79q0 9-9 9H85q-9 0-9-9Z" fill="url(#edge)"/>
+    <path d="m226 90-85 58 81 28q4-2 4-7Z" fill="#52ac96"/>
+    <path d="m78 175 65-50q8-6 16 0l65 50q-2 3-7 3H85q-5 0-7-3" fill="url(#front)"/>
+    <path d="m79 174 65-49q7-5 14 0l65 49" stroke="#c4eedf" stroke-width="1.3"/>
+  </g>
+  <use href="#twinkle" x="70" y="55" fill="#e6a233"/>
+  <use href="#twinkle" transform="translate(236 37) scale(1.2)" fill="#e7a337"/>
+  <use href="#twinkle" transform="translate(250 150) scale(.8)" fill="#148573"/>
+  <circle cx="49" cy="69" r="3.4" fill="#5ba992"/><circle cx="256" cy="122" r="3" fill="#e8ac48"/>
+</svg>

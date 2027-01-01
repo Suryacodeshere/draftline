@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --include=dev --ignore-scripts",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/draft.js": {
+      "includeFiles": "node_modules/swagger-ui-dist/{swagger-ui-bundle.js,swagger-ui.css}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/v1/emails/generate", "destination": "/api/draft" },
+    { "source": "/config.json", "destination": "/api/draft" },
+    { "source": "/openapi.json", "destination": "/api/draft" },
+    { "source": "/api-docs", "destination": "/docs.html" },
+    { "source": "/docs/:file", "destination": "/api/draft" }
+  ]
+}

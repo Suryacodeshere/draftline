@@ -1,36 +1,67 @@
 # Draftline
 
-Draftline uses Gemini to write short customer emails from a purpose, a recipient’s name and a tone.
+Draftline uses Node.js, Express and Gemini to draft short customer emails. The API returns an editable subject and body without sending email.
 
-## Run locally
+[Live demo](https://draftline-lake.vercel.app/) · [Swagger UI](https://draftline-lake.vercel.app/api-docs)
 
-1. Install Node.js 22.9 or later and run `npm ci` in the project folder.
-2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to your Gemini API key.
-3. Run `npm start` and open [http://127.0.0.1:3000](http://127.0.0.1:3000).
+## Environment setup
+
+Use Node.js 22.9 or later with npm.
+
+```sh
+git clone https://github.com/Suryacodeshere/draftline.git
+cd draftline
+npm ci --ignore-scripts
+```
+
+1. Copy [`.env.example`](.env.example) to `.env` and set `GEMINI_API_KEY` to your Gemini API key. Keep `.env` private.
+2. Optionally change `GEMINI_MODEL` (default `gemini-3.5-flash-lite`) or `PORT` (default `3000`).
+3. Run `npm start` and open the [local composer](http://127.0.0.1:3000/) or [Swagger UI](http://127.0.0.1:3000/api-docs).
+
+After installation, two commands work without an API key.
+
+- `npm run preview` starts the composer with three local templates.
+- `npm test` builds the project and tests the API with simulated Gemini responses.
 
 ## API example
 
-Send a JSON request to `POST /api/v1/emails/generate` with `Content-Type: application/json`.
+In Swagger UI, select **Try it out** and then **Execute** to run the **Delivery delay** example.
+
+`POST /api/v1/emails/generate` · `Content-Type: application/json`
 
 ```json
 {
-  "purpose": "Thank the customer for their feedback on checkout.",
+  "purpose": "Apologise for a delayed delivery and let the customer know we will share an update as soon as tracking is available.",
   "recipient_name": "Priya",
-  "tone": "friendly"
+  "tone": "professional"
 }
 ```
 
-Supported tones are `friendly`, `professional`, `formal` and `empathetic`.
+All three fields are required. The [controller](src/email/controller.ts) rejects invalid fields with `400` before calling Gemini.
 
-**Sample response**
+| Field | Accepted values |
+| --- | --- |
+| `purpose` | 1–1,000 characters |
+| `recipient_name` | 1–80 characters on one line |
+| `tone` | `professional`, `friendly`, `formal`, `empathetic` |
+
+### Sample response (200 OK)
+
+The live API returned this draft. Wording may vary.
 
 ```json
 {
-  "subject": "Thanks for your feedback",
-  "body": "Hi Priya,\n\nThanks for telling us about your checkout experience. We appreciate your time.\n\nBest,\n[Your name]"
+  "subject": "Update regarding your delayed delivery",
+  "body": "Hello Priya,\n\nWe apologise for the delay with your delivery. We will share an update as soon as tracking is available.\n\nRegards,\n[Your name]"
 }
 ```
 
-## Prompt design
+## AI prompt design
 
-The prompt gives Gemini writing instructions for the selected tone and asks it to use only the facts in the purpose. It requests a subject line and a message of up to 100 words. The service adds the greeting and sign-off so the recipient’s name stays exactly as entered.
+- The [system prompt](src/email/prompt.ts) gives each tone a writing rule. Professional emails lead with the main point. Formal emails avoid contractions.
+- Gemini receives the purpose and tone as JSON, separate from the instructions. The prompt tells Gemini to use only supplied facts. In the example above, the draft promises an update without inventing a delivery date.
+- The prompt requests JSON with a one-line subject (up to 120 characters) and a message (up to 100 words). After [validation](src/email/schema.ts), the [email service](src/email/service.ts) adds the greeting and sign-off locally, keeping `recipient_name` out of the model input.
+
+## AI response time logs
+
+The [Gemini client](src/ai/gemini.ts) logs one `ai.call` event per attempt, including failures. Match the response's `X-Request-Id` header to `request_id` in the server logs to find `duration_ms` and `outcome`. Calls time out after 15 seconds.
